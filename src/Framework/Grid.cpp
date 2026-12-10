@@ -7,6 +7,8 @@ Space::Space( AEVec2 pos,AEVec2 size, int c) : size(size),pos(pos),color(c)
 
 void Space::Draw()
 {
+
+	AEGfxRect(pos.x,pos.y,0,size.x,size.y,color);
 }
 
 void Space::Update()
@@ -25,21 +27,24 @@ SpaceMap::SpaceMap(AEVec2 p, AEVec2 size, int row, int col, int c)
 	int index = 0;
 	spaces.resize(row * col);
 	separation = size;
-	std::for_each(spaces.begin(), spaces.end(), [this, &size,&p,&c,&index](Space& s)
+	std::for_each(spaces.begin(), spaces.end(), [this, &size,&p,&c,&index](Space*& s)
 		{
 			int row = index / this->col;
 			int coll = index % this->col;
-			float x = p.x + coll * separation.x;
-			float y = p.y - row * separation.y;
-			s =  Space(AEVec2(x, y), size, c);
+			float x = -((this->col * separation.x) / 2.0f) + separation.x / 2.0f
+				+ coll * separation.x;
+
+			float y = ((this->row * separation.y) / 2.0f) - separation.y / 2.0f
+				- row * separation.y;
+			s = new Space(AEVec2(x, y), size, c);
 			index++;
 		});
 }
 void SpaceMap::draw()
 {
-	std::for_each(spaces.begin(), spaces.end(), [this](Space& s)
+	std::for_each(spaces.begin(), spaces.end(), [this](Space*& s)
 		{
-			s.Draw();
+			s->Draw();
 		});
 }
 void SpaceMap::update()

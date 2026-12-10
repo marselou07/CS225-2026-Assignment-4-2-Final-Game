@@ -1,15 +1,15 @@
 #include <AEEngine.h>
 #include <imgui/imgui.h>
 #include "Level 1.h"
-
+#include "..//Framework/Grid.hh"
 
 int mode = 0;
 
 bool ShowFrameworkMenu();
-
+SpaceMap* map;
 void Level_1_Load()
 {
-
+	map = new SpaceMap(AEVec2(0,0),AEVec2(30.f,30.f),8,8,AE_COLORS_ALICE_BLUE);
 }
 
 void Level_1_Init()
@@ -30,7 +30,7 @@ void Level_1_Render()
 	// clear frame buffer, do not delete this code
 	AEGfxSetClearColor(AEGfxColor(0, 0, 0));
 	AEGfxClearBuffer();
-
+	map->draw();
 }
 
 void Level_1_Free()

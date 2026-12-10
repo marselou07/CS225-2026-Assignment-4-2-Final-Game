@@ -23,7 +23,7 @@ class SpaceMap
 	int col =8;
 	AEVec2 separation;
 	AEVec2 pos;
-	std::vector<Space> spaces;
+	std::vector<Space*> spaces;
 	public:
 		SpaceMap(AEVec2 p, AEVec2 size,int row,int col,int c);
 		void BombSet();
